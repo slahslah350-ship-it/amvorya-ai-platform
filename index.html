@@ -142,7 +142,7 @@
     <h2>⬇ التطبيق وبرنامج الحاسوب</h2>
     <div class="cards two">
       <article class="card"><h3>تطبيق الهاتف</h3><p>هذا الموقع نفسه تطبيق PWA: من Chrome اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». يعمل دون اتصال للقشرة وسجل الوكلاء.</p><button id="installBtn2" type="button">تثبيت الآن</button></article>
-      <article class="card"><h3>برنامج الحاسوب</h3><p>حزمة AMVORYA للحاسوب: خادم محلي خفيف بلا مكتبات، يفتح المنصة في متصفحك على 127.0.0.1 فقط.</p><a class="btn" href="https://github.com/slahslah350-ship-it/amvorya-ai-platform/archive/refs/heads/main.zip">تنزيل حزمة الحاسوب</a></article>
+      <article class="card"><h3>برنامج الحاسوب</h3><p>حزمة AMVORYA للحاسوب: خادم محلي خفيف بلا مكتبات، يفتح المنصة في متصفحك على 127.0.0.1 فقط.</p><a class="btn" href="https://github.com/slahslah350-ship-it/amvorya-ai-platform/archive/refs/heads/main.zip" download>تنزيل حزمة الحاسوب</a></article>
     </div>
   </section>
 
@@ -157,6 +157,25 @@
     </form>
   </section>
 
+
+  <section id="skills"><h2>كل المهارات المثبتة</h2><p class="muted">مهارات Muse وOpenCode والهاتف كاملة داخل AMVORYA — ابحث، صفِّ، واستعمل أي مهارة في مهمة Hermes.</p>
+    <div class="filters"><input id="skillSearch" type="search" placeholder="ابحث عن مهارة…"><select id="skillCat"></select><select id="skillSrc"><option value="">كل المصادر</option><option>Muse</option><option>OpenCode</option></select><b id="skillCount"></b></div>
+    <div id="skillGrid" class="grid"></div></section>
+  <section id="models"><h2>النماذج</h2><p class="muted">كل نموذج مجرّب بحالته الحقيقية وحدوده — المجاني مجاني بحدوده، والمدفوع لا يعمل بلا موافقة.</p><div id="modelGrid" class="grid"></div></section>
+  <section id="tools"><h2>الأدوات والموصلات</h2><div id="toolGrid" class="grid"></div></section>
+  <section id="compare"><h2>المقارنات الصادقة</h2><div id="compareWrap"></div></section>
+  <section id="projects"><h2>المشاريع</h2><div class="grid">
+    <article class="card"><h3>NEXORA TEAM OS</h3><p>منصة فريق وكلاء بأقسام منظمة واختبارات ناجحة، تعمل على الهاتف.</p></article>
+    <article class="card"><h3>أتمتك Atamtak</h3><p>تجربة متجر/خدمات على Cloudflare المجاني، بلا دفع حقيقي بعد.</p></article>
+    <article class="card"><h3>متجر واتساب</h3><p>تأكيد طلبات الدفع عند الاستلام وتقليل المرتجعات: أول 20 طلباً مؤكداً مجاناً ثم 25 دج/طلب.</p></article>
+    <article class="card"><h3>NEDORA</h3><p>قناتا أطفال ووثائقيات برسوم أصلية، جودة صارمة ونشر بموافقة.</p></article>
+    <article class="card"><h3>AMVORYA</h3><p>هذه المنصة: سجل مليون وكيل، سرب تناوب، مهارات ونماذج وأدوات كاملة.</p></article>
+    <article class="card"><h3>نُور NOOR</h3><p>كتاب وتطبيق تعلّم إنجليزية وفرنسية للعرب، صوتيات وبطاقات وتدريبات.</p></article>
+  </div></section>
+  <section id="pricing"><h2>الأسعار</h2><div class="grid">
+    <article class="card"><h3>البداية</h3><p><b>4$ / شهر</b> أو 40$ / سنة</p><p class="muted">سعر معتمد من وثائق المنصة، الدفع غير مفعّل بعد.</p></article>
+    <article class="card"><h3>الاحترافية</h3><p><b>10$ / شهر</b> أو 100$ / سنة</p><p class="muted">لا يُخصم شيء الآن؛ التفعيل بعد بوابة دفع موثقة وموافقة المالك.</p></article>
+  </div></section>
   <footer>
     <p><bdi>AMVORYA</bdi> — مليون وكيل افتراضي قابل للتنشيط، لا مليون عملية متزامنة. التشغيل الفعلي فريق صغير لكل مهمة، وبموافقتك قبل أي فعل خارجي.</p>
     <p class="muted">نسخة إطلاق آمنة: بلا حسابات، بلا دفع، بلا قاعدة بيانات زوار.</p>
@@ -168,5 +187,7 @@
   <a href="#hermes">⬡<span>Hermes</span></a><a href="#chat">◐<span>محادثة</span></a><a href="#download">⬇<span>التطبيق</span></a>
 </nav>
 <script src="app.js"></script>
+<script src="catalog-data.js"></script>
+<script src="catalog.js"></script>
 </body>
 </html>

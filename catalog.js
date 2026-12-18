@@ -1,0 +1,22 @@
+(function(){
+const C=window.AMVORYA_CATALOG||{skills:[],models:[],tools:[],comparisons:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Skills
+const cats=[...new Set(C.skills.map(s=>s.cat))];
+$('skillCat').innerHTML='<option value="">كل الفئات</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
+function renderSkills(){
+  const q=($('skillSearch').value||'').toLowerCase(),cat=$('skillCat').value,src=$('skillSrc').value;
+  const list=C.skills.filter(s=>(!cat||s.cat===cat)&&(!src||s.src.includes(src))&&(!q||(s.name+' '+s.desc).toLowerCase().includes(q)));
+  $('skillCount').textContent=list.length+' / '+C.skills.length+' مهارة مثبتة';
+  $('skillGrid').innerHTML=list.slice(0,120).map(s=>`<article class="card skill"><h3 dir="ltr">${esc(s.name)}</h3><p>${esc(s.desc)}</p><p class="muted">${esc(s.cat)} · ${esc(s.src)}</p><button data-use="${esc(s.name)}">استعملها في مهمة</button></article>`).join('')+(list.length>120?`<p class="muted">و${list.length-120} أخرى — ضيّق البحث لعرضها.</p>`:'');
+  document.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{const t=$('taskInput');if(t){t.value='طبّق مهارة '+b.dataset.use+' على: ';document.getElementById('hermes').scrollIntoView({behavior:'smooth'});t.focus();}});
+}
+['skillSearch','skillCat','skillSrc'].forEach(id=>$(id).addEventListener('input',renderSkills));
+renderSkills();
+// Models + tools
+$('modelGrid').innerHTML=C.models.map(m=>`<article class="card"><h3 dir="ltr">${esc(m.name)}</h3><p>${esc(m.notes_ar)}</p><p class="muted">${esc(m.provider||'')} · ${esc(m.access||'')} · ${esc(m.status||'')}</p></article>`).join('');
+$('toolGrid').innerHTML=C.tools.map(t=>`<article class="card"><h3 dir="ltr">${esc(t.name)}</h3><p>${esc(t.notes_ar)}</p><p class="muted">${esc(t.category||'')} · ${esc(t.status||'')}</p></article>`).join('');
+// Comparisons
+$('compareWrap').innerHTML=C.comparisons.map(c=>`<article class="card compare"><h3>${esc(c.title_ar)}</h3><div class="tablewrap"><table><thead><tr>${(c.columns||[]).map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${(c.rows||[]).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p><b>الحكم:</b> ${esc(c.verdict_ar)}</p></article>`).join('');
+})();
