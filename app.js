@@ -165,3 +165,17 @@ $("#opsAuto").addEventListener("click",e=>{auto=!auto;
 render();
 })();
 }
+/* Lazy catalog: ~85KB data + card rendering only when #skills nears the viewport */
+if(typeof document!=="undefined"&&document.querySelector("#skills")){
+let catalogLoaded=false;
+const loadCatalog=()=>{if(catalogLoaded)return;catalogLoaded=true;
+  const d=document.createElement("script");d.src="catalog-data.js";
+  d.onload=()=>{const c=document.createElement("script");c.src="catalog.js";
+    c.onerror=()=>{catalogLoaded=false};document.body.append(c)};
+  d.onerror=()=>{catalogLoaded=false};
+  document.body.append(d)};
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();loadCatalog()}},{rootMargin:"800px"});
+  io.observe(document.querySelector("#skills"));
+}else loadCatalog();
+}

@@ -3,7 +3,7 @@
 API: /api/health /api/skills /api/models /api/tools /api/comparisons
      /api/agent/<id> /api/team?task=... /api/swarm/status
 Data: app/catalog-data.js (same catalog as the website)."""
-import http.server, socketserver, threading, webbrowser, os, sys, json, re
+import http.server, threading, webbrowser, os, sys, json, re
 from urllib.parse import urlparse, parse_qs, unquote
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(BASE, "app")
@@ -78,7 +78,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 def main():
     if not os.path.isdir(ROOT):
         print("Missing app/ folder."); sys.exit(1)
-    with socketserver.TCPServer(("127.0.0.1", PORT), Handler) as srv:
+    # HTTPServer sets allow_reuse_address=1; plain TCPServer fails to restart
+    # immediately after stop while sockets sit in TIME-WAIT.
+    with http.server.HTTPServer(("127.0.0.1", PORT), Handler) as srv:
         url = f"http://127.0.0.1:{PORT}/"
         print("AMVORYA Desktop + Backend:", url, "(Ctrl+C to stop)")
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
