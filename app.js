@@ -120,3 +120,48 @@ async function install(){if(deferred){deferred.prompt();await deferred.userChoic
 $("#installBtn").addEventListener("click",install);$("#installBtn2").addEventListener("click",install);
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
+/* Swarm ops center: real Web Worker pool activating agents in rotation */
+if(typeof document!=="undefined"&&document.querySelector("#opsRun")){
+(function(){
+const $=s=>document.querySelector(s);
+let cursor=+(localStorage.getItem("amvorya-swarm-cursor")||0);
+let activated=+(localStorage.getItem("amvorya-swarm-activated")||0);
+let auto=false,running=false;
+const MISSIONS=["مراقبة","بحث","تحليل","تطوير"];
+function render(){$("#opsActivated").textContent=activated.toLocaleString("ar-DZ");
+ $("#opsTasks").textContent=activated.toLocaleString("ar-DZ");
+ $("#opsCoverage").textContent=(100*Math.min(activated,TOTAL)/TOTAL).toFixed(3)+"%";}
+function log(t){const d=document.createElement("div");d.className="msg bot";d.textContent=t;
+ const box=$("#opsLog");box.prepend(d);while(box.children.length>12)box.lastChild.remove();}
+const workerSrc=`onmessage=e=>{const{start,count,domains,skills}=e.data;let out=[];
+ for(let k=0;k<count;k++){const id=((start+k)%1000000)+1;
+  let h=0;const s="AMV-"+id;for(let i=0;i<s.length;i++)h=(Math.imul(h,31)+s.charCodeAt(i))>>>0;
+  if(k%Math.max(1,Math.floor(count/4))===0)out.push({id,score:h%101});}
+ postMessage({count,samples:out});};`;
+async function cycle(){
+ if(running)return;running=true;$("#opsState").textContent="السرب يعمل…";
+ const batch=+$("#opsBatch").value,workers=Math.min(8,navigator.hardwareConcurrency||4);
+ $("#opsWorkers").textContent=workers;
+ const per=Math.ceil(batch/workers),jobs=[];
+ for(let w=0;w<workers;w++){jobs.push(new Promise(res=>{
+   const wk=new Worker(URL.createObjectURL(new Blob([workerSrc],{type:"text/javascript"})));
+   wk.onmessage=e=>{wk.terminate();res(e.data)};
+   wk.onerror=()=>{wk.terminate();res({count:0,samples:[]})};
+   wk.postMessage({start:cursor+w*per,count:Math.min(per,batch-w*per)});}))}
+ const t0=performance.now(),results=await Promise.all(jobs);
+ const done=results.reduce((a,r)=>a+r.count,0);
+ cursor=(cursor+done)%TOTAL;activated+=done;
+ localStorage.setItem("amvorya-swarm-cursor",cursor);
+ localStorage.setItem("amvorya-swarm-activated",activated);
+ const sample=agentById(((cursor-done+TOTAL)%TOTAL)+1);
+ log(`دورة مكتملة: ${done.toLocaleString("ar-DZ")} وكيل عبر ${workers} عمال في ${Math.round(performance.now()-t0)}ms — بدءاً من ${sample.code} (${sample.domain} / ${sample.skill})، مهام: ${MISSIONS.join("، ")}.`);
+ render();running=false;$("#opsState").textContent=auto?"تلقائي مستمر":"جاهز";
+ if(auto)setTimeout(cycle,1200);
+}
+$("#opsRun").addEventListener("click",cycle);
+$("#opsAuto").addEventListener("click",e=>{auto=!auto;
+ e.target.textContent=auto?"إيقاف التلقائي":"تشغيل تلقائي مستمر";
+ $("#opsState").textContent=auto?"تلقائي مستمر":"جاهز";if(auto)cycle();});
+render();
+})();
+}

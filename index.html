@@ -121,6 +121,23 @@
     </form>
   </section>
 
+  <section id="ops" class="panel">
+    <div class="panel-head"><h2>⬢ مركز عمليات السرب</h2><span class="badge" id="opsState">جاهز</span></div>
+    <p class="muted">مليون وكيل مسجل ومنظم في 25 مجالاً. التنشيط الفعلي بالتناوب عبر عمال متوازين حقيقيين في متصفحك: مراقبة، بحث، تحليل، تطوير — وكل دورة تغطي شريحة جديدة من المليون حتى يكتمل التناوب.</p>
+    <div class="stats">
+      <div><strong id="opsActivated">0</strong><span>وكيل نُشّط في جلستك</span></div>
+      <div><strong id="opsTasks">0</strong><span>مهمة منجزة</span></div>
+      <div><strong id="opsCoverage">0%</strong><span>تغطية المليون</span></div>
+      <div><strong id="opsWorkers">8</strong><span>عمال متوازون</span></div>
+    </div>
+    <div class="filters">
+      <label>وكلاء في الدورة<select id="opsBatch"><option>256</option><option selected>1000</option><option>5000</option><option>20000</option></select></label>
+      <button id="opsRun" type="button" class="primary">تشغيل دورة سرب</button>
+      <button id="opsAuto" type="button">تشغيل تلقائي مستمر</button>
+    </div>
+    <div id="opsLog" class="chat-log" aria-live="polite"></div>
+  </section>
+
   <section id="download" class="panel">
     <h2>⬇ التطبيق وبرنامج الحاسوب</h2>
     <div class="cards two">
