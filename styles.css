@@ -45,3 +45,6 @@ footer{color:var(--muted);padding:26px 6px 90px;text-align:center}
 .card h3{margin:0 0 8px;color:#7a5a1e}
 .tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #e4d5b5;padding:8px;text-align:right}th{background:#f3e8cf}
 .compare{margin:12px 0}
+#skillModal{display:none;position:fixed;inset:0;background:rgba(28,22,16,.6);z-index:99;align-items:center;justify-content:center}
+.modalbox{background:#fffaf0;max-width:860px;width:94%;max-height:90vh;overflow:auto;border-radius:16px;padding:18px}
+.modalbox pre{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.7}
