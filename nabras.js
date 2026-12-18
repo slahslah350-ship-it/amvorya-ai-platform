@@ -42,6 +42,7 @@ function ui(){
   const m=document.createElement('div'); m.id='nabrasModal';
   m.innerHTML=`<div class="modalbox"><button id="nabClose">✕ إغلاق</button>
     <h3>◆ نبراس — مديرك التنفيذي</h3><div id="nabLog"></div>
+    <label>الوضع <select id="nabMode"><option value="auto">تلقائي: إنترنت ثم محلي</option><option value="offline">دون إنترنت فقط</option><option value="online">بالإنترنت فقط</option></select></label>
     <div style="display:flex;gap:8px"><input id="nabIn" placeholder="اطلب من نبراس…" style="flex:1;padding:10px;border-radius:10px;border:1px solid #d8c9a8">
     <button id="nabSend">أرسل</button></div></div>`;
   m.style.cssText='display:none;position:fixed;inset:0;background:rgba(28,22,16,.6);z-index:99;align-items:center;justify-content:center';
@@ -51,7 +52,27 @@ function ui(){
   say('نبراس','◆ جاهز. اسألني عن مهاراتك ونماذجك ومشاريعك، أو اطلب فريقاً لمهمة.');
   b.onclick=()=>{m.style.display='flex';$('nabIn').focus();};
   m.addEventListener('click',e=>{if(e.target===m||e.target.id==='nabClose')m.style.display='none';});
-  const send=()=>{const v=$('nabIn').value.trim(); if(!v)return; say('أنت',v); $('nabIn').value=''; say('نبراس',answer(v));};
+  async function online(v){
+    const ctx='أنت نبراس ◆، المدير التنفيذي لصاحب AMVORYA. عربي قصير، نتيجة أولاً، صادق في الحدود. مشاريعه: NEXORA، أتمتك، متجر واتساب، NEDORA، AMVORYA، نُور. عنده '+C().skills.length+' مهارة و'+C().models.length+' نموذجاً مثبتاً في التطبيق. ميزانية صفر، لا نشر/حذف/دفع بلا موافقته.';
+    const url=localStorage.getItem('amv_ep_url'),model=localStorage.getItem('amv_ep_model'),key=localStorage.getItem('amv_ep_key');
+    if(url){
+      const r=await fetch(url.replace(/\/$/,'')+'/chat/completions',{method:'POST',
+        headers:{'Content-Type':'application/json',...(key?{Authorization:'Bearer '+key}:{})},
+        body:JSON.stringify({model:model||'default',messages:[{role:'system',content:ctx},{role:'user',content:v}]})});
+      const j=await r.json(); const out=j.choices?.[0]?.message?.content; if(!out)throw new Error('رد فارغ'); return out;
+    }
+    const r=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'openai',messages:[{role:'system',content:ctx},{role:'user',content:v}]})});
+    const t=await r.text(); try{const j=JSON.parse(t); const out=j.choices?.[0]?.message?.content; if(out)return out; throw new Error('النموذج المجاني مشغول');}catch(e){ if(t&&t.length<4000&&!t.startsWith('{'))return t; throw e; }
+  }
+  const send=async()=>{const v=$('nabIn').value.trim(); if(!v)return; say('أنت',v); $('nabIn').value='';
+    const mode=$('nabMode').value;
+    if(mode==='offline'||!navigator.onLine){ say('نبراس (محلي)',answer(v)); return; }
+    say('نبراس','جارٍ الاتصال…');
+    try{ const out=await online(v); log.textContent=log.textContent.replace(/\n\nنبراس: جارٍ الاتصال…$/,''); say('نبراس (إنترنت)','◆ '+out); }
+    catch(e){ log.textContent=log.textContent.replace(/\n\nنبراس: جارٍ الاتصال…$/,'');
+      if(mode==='online') say('نبراس','◆ تعذر الاتصال: '+e.message);
+      else say('نبراس (محلي بعد تعذر الإنترنت)',answer(v)); }};
   $('nabSend').onclick=send;
   $('nabIn').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
 }
