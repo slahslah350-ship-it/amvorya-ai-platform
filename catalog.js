@@ -9,7 +9,7 @@ function renderSkills(){
   const q=($('skillSearch').value||'').toLowerCase(),cat=$('skillCat').value,src=$('skillSrc').value;
   const list=C.skills.filter(s=>(!cat||s.cat===cat)&&(!src||s.src.includes(src))&&(!q||(s.name+' '+s.desc).toLowerCase().includes(q)));
   $('skillCount').textContent=list.length+' / '+C.skills.length+' مهارة مثبتة';
-  $('skillGrid').innerHTML=list.slice(0,120).map(s=>`<article class="card skill"><h3 dir="ltr">${esc(s.name)}</h3><p>${esc(s.desc)}</p><p class="muted">${esc(s.cat)} · ${esc(s.src)}</p><button data-use="${esc(s.name)}">استعملها في مهمة</button> <button data-read="${esc(s.name)}">اقرأها كاملة</button></article>`).join('')+(list.length>120?`<p class="muted">و${list.length-120} أخرى — ضيّق البحث لعرضها.</p>`:'');
+  $('skillGrid').innerHTML=list.slice(0,120).map(s=>`<article class="card skill"><h3 dir="ltr">${esc(s.name)}</h3><p>${esc(s.desc)}</p><p class="muted">${esc(s.cat)} · ${esc(s.src)}</p><button data-run="${esc(s.name)}">▶ شغّل المهارة</button> <button data-read="${esc(s.name)}">نصها</button></article>`).join('')+(list.length>120?`<p class="muted">و${list.length-120} أخرى — ضيّق البحث لعرضها.</p>`:'');
   document.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{const t=$('taskInput');if(t){t.value='طبّق مهارة '+b.dataset.use+' على: ';document.getElementById('hermes').scrollIntoView({behavior:'smooth'});t.focus();}});
 }
 ['skillSearch','skillCat','skillSrc'].forEach(id=>$(id).addEventListener('input',renderSkills));
