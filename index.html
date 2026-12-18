@@ -1,115 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AMVORYA — منصة ذكاء اصطناعي ومساحة عمل وكلاء لتنظيم المهام والمشاريع في مكان واحد.">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
-  <title>AMVORYA — منصة الذكاء الاصطناعي ومساحة عمل الوكلاء</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AMVORYA — مليون وكيل ذكي مساعد</title>
+<meta name="description" content="AMVORYA: منصة عربية عالمية بمليون وكيل افتراضي قابل للتنشيط، منسّق Hermes، بحث وبناء وأعمال.">
+<meta name="theme-color" content="#1c1610">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body class="theme-gold">
-  <a class="skip-link" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="AMVORYA">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 44 42h-9L24 19 13 42H4Z" fill="url(#g)"/><path d="M15 34h18l3 6H12Z" fill="#8a5a24"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8c07a"/><stop offset="1" stop-color="#9a6a2f"/></linearGradient></defs></svg>
+    <bdi>AMVORYA</bdi>
+  </a>
+  <nav class="topnav" aria-label="رئيسي">
+    <a href="#home">الرئيسية</a><a href="#agents">الوكلاء</a><a href="#hermes">Hermes</a>
+    <a href="#sections">الأقسام</a><a href="#chat">المحادثة</a><a href="#download">التطبيق</a>
+  </nav>
+  <div class="top-actions">
+    <button id="langBtn" type="button">EN</button>
+    <button id="installBtn" type="button" hidden>تثبيت التطبيق</button>
+  </div>
+</header>
 
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="AMVORYA — الصفحة الرئيسية">
-      <span class="brand-mark" aria-hidden="true">A</span>
-      <span dir="ltr">AMVORYA</span>
-    </a>
-    <nav class="site-nav" aria-label="التنقل الرئيسي">
-      <a href="#features">المزايا</a>
-      <a href="#workspace">مساحة العمل</a>
-      <a href="#themes">الثيمات</a>
-    </nav>
-  </header>
+<div class="shell">
+<aside class="sidebar" aria-label="أقسام AMVORYA">
+  <a href="#home">⌂ الرئيسية</a><a href="#chat">◐ محادثة ذكية</a><a href="#agents">✦ الوكلاء</a>
+  <a href="#hermes">⬡ منسّق Hermes</a><a href="#sections">▦ مساحة العمل</a><a href="#sections">⌕ البحث العميق</a>
+  <a href="#sections">▤ الدورات</a><a href="#sections">⬔ السوق</a><a href="#sections">⬖ الأعمال والدخل</a>
+  <a href="#sections">▥ المعرفة</a><a href="#sections">⚒ الأدوات</a><a href="#download">⬇ التطبيق والحاسوب</a>
+  <a href="#settings">⚙ الإعدادات</a>
+  <div class="side-stat"><strong id="sideCount">1,000,000</strong><span>وكيل افتراضي قابل للتنشيط</span></div>
+</aside>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">منصة ذكاء اصطناعي · مساحة عمل وكلاء</p>
-      <h1 id="hero-title">فريق وكلاء يعمل معك،<br>لا أدوات متناثرة حولك</h1>
-      <p class="hero-lead">
-        AMVORYA تجمع مهامك ومشاريعك ووكلاءك الأذكياء في مساحة واحدة واضحة،
-        لتبدأ من هدفك وتصل إلى نتيجة قابلة للمراجعة دون تنقّل بين عشرات النوافذ.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#workspace">استكشف مساحة العمل</a>
-        <a class="btn btn-ghost" href="#features">تعرّف على المزايا</a>
+<main id="home">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker">GLOBAL AI PLATFORM · منصة ذكاء عربية عالمية</p>
+      <h1><bdi>AMVORYA</bdi></h1>
+      <h2>عالم أذكى، للجميع.</h2>
+      <p>مليون وكيل افتراضي قابل للتنشيط، يقودهم منسّق <bdi>Hermes</bdi> لاختيار الفريق الصحيح لمهمتك: بحث، بناء، تجارة، محتوى، برمجة وأعمال — بموافقتك قبل أي فعل خارجي.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#hermes">ابدأ مهمة مع Hermes ←</a>
+        <a class="btn" href="#agents">استكشف المليون وكيل</a>
       </div>
-      <ul class="hero-points" aria-label="نقاط القوة">
-        <li>عربي أولاً، من اليمين إلى اليسار</li>
-        <li>خفيف وسريع على الهاتف</li>
-        <li>خمسة ثيمات بضغطة واحدة</li>
-      </ul>
-    </section>
-
-    <section class="section" id="features" aria-labelledby="features-title">
-      <h2 id="features-title">ماذا تفعل AMVORYA؟</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>وكلاء متخصصون</h3>
-          <p>وزّع العمل على وكلاء لكلٍّ منهم دور واضح: بحث، كتابة، برمجة، مراجعة — وتابع تقدّم كل واحد في مكانه.</p>
-        </article>
-        <article class="card">
-          <h3>مشاريع منظمة</h3>
-          <p>كل مشروع له مهامه وملفاته وسياقه، فلا يضيع خيط العمل ولا تختلط مشاريعك ببعضها.</p>
-        </article>
-        <article class="card">
-          <h3>نتائج قابلة للمراجعة</h3>
-          <p>كل نتيجة تصل مع خطواتها ومصادرها، لتتحقق قبل أن تعتمد — لا صندوق أسود.</p>
-        </article>
-        <article class="card">
-          <h3>تحكم كامل بيدك</h3>
-          <p>أنت من يوافق على الخطوات الحساسة، وأنت من يقرر ما يُنشر وما يبقى خاصاً.</p>
-        </article>
+      <div class="stats">
+        <div><strong>1,000,000</strong><span>وكيل في السجل</span></div>
+        <div><strong>25×40×20×10×5</strong><span>تركيبة حتمية</span></div>
+        <div><strong>5–12</strong><span>وكيلاً نشطاً لكل مهمة</span></div>
+        <div><strong>0 دج</strong><span>للبدء</span></div>
       </div>
-    </section>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 340" role="img">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7d9a8"/><stop offset=".55" stop-color="#e9b98a"/><stop offset="1" stop-color="#c98d5f"/></linearGradient>
+        <radialGradient id="globe" cx=".35" cy=".3" r=".9"><stop stop-color="#ffe9bd"/><stop offset=".5" stop-color="#c99a5b"/><stop offset="1" stop-color="#6e4a22"/></radialGradient></defs>
+        <rect width="520" height="340" rx="24" fill="url(#sky)"/>
+        <circle cx="400" cy="120" r="92" fill="url(#globe)" opacity=".92"/>
+        <g stroke="#fff3d6" fill="none" opacity=".55"><ellipse cx="400" cy="120" rx="92" ry="34"/><ellipse cx="400" cy="120" rx="34" ry="92"/><path d="M308 120h184M400 28v184"/></g>
+        <g fill="#3a2a1a"><path d="M20 340V210h22v130Zm34 0V170h18l8-34 8 34h14v170Zm52 0V235h26v105Zm40 0V150h16l10-52 10 52h16v190Zm64 0V205h24v135Zm38 0V180h18l9-40 9 40h14v160Zm60 0V240h30v100Zm44 0V195h20v145Zm34 0V225h26v115Zm40 0V160h16l10-44 10 44h14v180Z"/></g>
+        <path d="M86 92 150 210h-24L86 132 46 210H22Z" fill="#f4cf8a" stroke="#8a5a24" stroke-width="3"/>
+      </svg>
+    </div>
+  </section>
 
-    <section class="section" id="workspace" aria-labelledby="workspace-title">
-      <h2 id="workspace-title">مساحة العمل في لمحة</h2>
-      <p class="section-lead">نموذج توضيحي لشكل مساحة العمل: مهام موزعة على الوكلاء وحالتها لحظة بلحظة.</p>
-      <div class="workspace" role="group" aria-label="نموذج توضيحي لمساحة عمل الوكلاء">
-        <div class="workspace-bar" aria-hidden="true">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="workspace-title" dir="ltr">AMVORYA Workspace</span>
-        </div>
-        <ul class="task-list">
-          <li class="task">
-            <span class="task-name">بحث سوق: منافسو الدفع عند الاستلام</span>
-            <span class="task-agent">وكيل البحث</span>
-            <span class="task-status status-done">اكتمل</span>
-          </li>
-          <li class="task">
-            <span class="task-name">صياغة صفحة هبوط عربية</span>
-            <span class="task-agent">وكيل الكتابة</span>
-            <span class="task-status status-running">جارٍ</span>
-          </li>
-          <li class="task">
-            <span class="task-name">مراجعة كود واختبارات</span>
-            <span class="task-agent">وكيل البرمجة</span>
-            <span class="task-status status-waiting">بانتظار موافقتك</span>
-          </li>
-        </ul>
-      </div>
-    </section>
+  <section class="ask" aria-label="اسأل AMVORYA">
+    <form id="askForm">
+      <input id="askInput" type="text" placeholder="اسأل AMVORYA… ابحث، ابحث بعمق، ابنِ، أتمت، بِع…" autocomplete="off">
+      <button type="submit">تنفيذ ←</button>
+    </form>
+    <div class="chips">
+      <button data-task="ابنِ متجر واتساب يقلل المرتجعات">متجر واتساب</button>
+      <button data-task="ابحث عن أفضل منتج رقمي أبيعه من الجزائر">بحث سوق</button>
+      <button data-task="اصنع خطة محتوى يوتيوب أطفال أصلية">محتوى يوتيوب</button>
+      <button data-task="برمج تطبيق أندرويد خفيف">تطبيق أندرويد</button>
+      <button data-task="اكتب عرض خدمة ذكاء اصطناعي لمتجر">عرض خدمة</button>
+    </div>
+  </section>
 
-    <section class="section" id="themes" aria-labelledby="themes-title">
-      <h2 id="themes-title">اختر ثيمك</h2>
-      <p class="section-lead">خمسة ثيمات جاهزة — اضغط أي لون وستتغير الصفحة فوراً.</p>
-      <div class="swatches" role="group" aria-label="اختيار ثيم الألوان">
-        <button type="button" class="swatch swatch-gold active" data-theme="gold" aria-label="الثيم الذهبي"></button>
-        <button type="button" class="swatch swatch-black" data-theme="black" aria-label="الثيم الأسود"></button>
-        <button type="button" class="swatch swatch-silver" data-theme="silver" aria-label="الثيم الفضي"></button>
-        <button type="button" class="swatch swatch-blue" data-theme="blue" aria-label="الثيم الأزرق"></button>
-        <button type="button" class="swatch swatch-green" data-theme="green" aria-label="الثيم الأخضر"></button>
-      </div>
-    </section>
-  </main>
+  <section id="hermes" class="panel">
+    <div class="panel-head"><h2>⬡ منسّق Hermes</h2><span class="badge">يقود فريقاً صغيراً من المليون</span></div>
+    <p class="muted">اكتب مهمتك. يصنّفها Hermes، يختار 8 وكلاء متخصصين من السجل، ويبني خطة تنفيذ ببوابة موافقة قبل النشر أو الإرسال أو الدفع.</p>
+    <form id="taskForm" class="task-form">
+      <textarea id="taskInput" rows="3" placeholder="مثال: أريد إطلاق متجر واتساب لمنتج واحد في الجزائر وتقليل المرتجعات…"></textarea>
+      <button class="btn primary" type="submit">تشكيل الفريق والخطة</button>
+    </form>
+    <div id="teamOut" aria-live="polite"></div>
+  </section>
 
-  <footer class="site-footer">
-    <p><span dir="ltr">AMVORYA</span> — منصة ذكاء اصطناعي ومساحة عمل وكلاء.</p>
-    <p class="footer-note">صفحة خفيفة بلا مكتبات خارجية وبلا تتبّع.</p>
+  <section id="agents" class="panel">
+    <div class="panel-head"><h2>✦ مستكشف المليون وكيل</h2><span class="badge" id="matchCount"></span></div>
+    <p class="muted">كل وكيل يُولَّد فوراً من رقمه: 25 مجالاً × 40 مهارة × 20 لغة × 10 أساليب × 5 حزم أدوات = 1,000,000 بالضبط. جرّب الرقم 1000000.</p>
+    <div class="filters">
+      <label>رقم الوكيل<input id="agentId" type="number" min="1" max="1000000" value="1000000"></label>
+      <label>المجال<select id="fDomain"></select></label>
+      <label>المهارة<select id="fSkill"></select></label>
+      <label>بحث<input id="fSearch" type="search" placeholder="تسويق، برمجة، فيديو…"></label>
+      <button id="randomAgent" type="button">وكيل عشوائي</button>
+    </div>
+    <div id="agentOut" aria-live="polite"></div>
+    <div id="agentGrid" class="agent-grid"></div>
+  </section>
+
+  <section id="sections">
+    <h2 class="section-title">أقسام المنصة</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="chat" class="panel">
+    <div class="panel-head"><h2>◐ محادثة AMVORYA</h2><span class="badge" id="chatMode">وضع محلي</span></div>
+    <div id="chatLog" class="chat-log" aria-live="polite">
+      <div class="msg bot">أهلاً. أنا منسّق AMVORYA. اكتب مهمتك وسأشكّل لك فريقاً من المليون وكيل، أو اربط نموذجك المجاني من الإعدادات لمحادثة ذكاء حقيقية.</div>
+    </div>
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" type="text" placeholder="اكتب رسالتك…" autocomplete="off">
+      <button type="submit">إرسال</button>
+    </form>
+  </section>
+
+  <section id="download" class="panel">
+    <h2>⬇ التطبيق وبرنامج الحاسوب</h2>
+    <div class="cards two">
+      <article class="card"><h3>تطبيق الهاتف</h3><p>هذا الموقع نفسه تطبيق PWA: من Chrome اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». يعمل دون اتصال للقشرة وسجل الوكلاء.</p><button id="installBtn2" type="button">تثبيت الآن</button></article>
+      <article class="card"><h3>برنامج الحاسوب</h3><p>حزمة AMVORYA للحاسوب: خادم محلي خفيف بلا مكتبات، يفتح المنصة في متصفحك على 127.0.0.1 فقط.</p><a class="btn" href="https://github.com/slahslah350-ship-it/amvorya-ai-platform/archive/refs/heads/main.zip">تنزيل حزمة الحاسوب</a></article>
+    </div>
+  </section>
+
+  <section id="settings" class="panel">
+    <h2>⚙ ربط نموذج ذكاء (اختياري)</h2>
+    <p class="muted">اربط أي نقطة OpenAI-compatible تملكها (محلية أو مجانية). تُحفظ في متصفحك فقط ولا تُرسل إلا لنقطتك. لا تضع مفتاحاً مدفوعاً في جهاز مشترك.</p>
+    <form id="settingsForm" class="settings">
+      <label>رابط النقطة<input id="epUrl" type="url" placeholder="https://…/v1 أو http://127.0.0.1:11434/v1"></label>
+      <label>النموذج<input id="epModel" type="text" placeholder="اسم النموذج"></label>
+      <label>المفتاح (إن لزم)<input id="epKey" type="password" autocomplete="off"></label>
+      <button type="submit">حفظ في هذا الجهاز</button>
+    </form>
+  </section>
+
+  <footer>
+    <p><bdi>AMVORYA</bdi> — مليون وكيل افتراضي قابل للتنشيط، لا مليون عملية متزامنة. التشغيل الفعلي فريق صغير لكل مهمة، وبموافقتك قبل أي فعل خارجي.</p>
+    <p class="muted">نسخة إطلاق آمنة: بلا حسابات، بلا دفع، بلا قاعدة بيانات زوار.</p>
   </footer>
+</main>
+</div>
+<nav class="bottomnav" aria-label="تنقل الهاتف">
+  <a href="#home">⌂<span>الرئيسية</span></a><a href="#agents">✦<span>الوكلاء</span></a>
+  <a href="#hermes">⬡<span>Hermes</span></a><a href="#chat">◐<span>محادثة</span></a><a href="#download">⬇<span>التطبيق</span></a>
+</nav>
+<script src="app.js"></script>
 </body>
 </html>

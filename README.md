@@ -1,2 +1,5 @@
-# amvorya-ai-platform
-AMVORYA AI platform landing page and agent workspace demo
+# AMVORYA
+
+مليون وكيل افتراضي قابل للتنشيط (25×40×20×10×5) بقيادة منسّق Hermes. موقع ثابت + PWA + برنامج حاسوب محلي (`python3 amvorya_desktop.py`).
+
+النشر: GitHub Pages من فرع main (الجذر). بلا أسرار، بلا حسابات، بلا دفع في نسخة الإطلاق الآمنة.
