@@ -257,3 +257,52 @@ function init(){
 }
 setTimeout(init,300);
 })();
+// Muse-style composer: + menu (camera/photos/videos/files), mic, orange send/stop, hamburger + ... menus.
+(function(){
+const $=id=>document.getElementById(id);
+function init(){
+  const form=$('amvChatForm'); if(!form||$('amvPlus'))return;
+  const bar=document.createElement('div');
+  bar.innerHTML=`
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+     <button type="button" id="amvBurger" aria-label="القائمة">☰</button>
+     <strong>◆ AMVORYA</strong>
+     <button type="button" id="amvDots" aria-label="خيارات">•••</button>
+   </div>
+   <div id="amvDrawer" hidden class="card"><a href="#amvchat">💬 محادثة جديدة</a> · <a href="#elite">◆ الوكلاء</a> · <a href="#skills">🧩 المهارات</a> · <a href="#models">🤖 النماذج</a> · <a href="#account">👤 حسابك</a></div>
+   <div style="position:relative">
+     <button type="button" id="amvPlus" style="font-size:22px;border-radius:50%;width:44px;height:44px">+</button>
+     <div id="amvPlusMenu" hidden class="card" style="position:absolute;bottom:52px;inset-inline-start:0;z-index:5;min-width:190px">
+       <button type="button" data-pick="camera" style="display:block;width:100%;text-align:start">📷 كاميرا</button>
+       <button type="button" data-pick="photos" style="display:block;width:100%;text-align:start">🖼️ صور</button>
+       <button type="button" data-pick="videos" style="display:block;width:100%;text-align:start">▶️ فيديو</button>
+       <button type="button" data-pick="files" style="display:block;width:100%;text-align:start">📎 ملفات</button>
+     </div>
+     <input type="file" id="amvPickCamera" accept="image/*" capture="environment" hidden>
+     <input type="file" id="amvPickPhotos" accept="image/*" multiple hidden>
+     <input type="file" id="amvPickVideos" accept="video/*" multiple hidden>
+     <input type="file" id="amvPickFiles" multiple hidden>
+     <span id="amvComposerOut" class="muted" aria-live="polite"></span>
+   </div>`;
+  form.parentNode.insertBefore(bar,form);
+  $('amvBurger').onclick=()=>{$('amvDrawer').hidden=!$('amvDrawer').hidden};
+  $('amvDots').onclick=()=>{$('amvComposerOut').textContent='خيارات: نموذجك من الشريط العلوي، حسابك من قسم حسابك، ومسح المرفقات بإعادة فتح الصفحة'};
+  $('amvPlus').onclick=()=>{$('amvPlusMenu').hidden=!$('amvPlusMenu').hidden};
+  bar.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+    $('amvPlusMenu').hidden=true;
+    const map={camera:'amvPickCamera',photos:'amvPickPhotos',videos:'amvPickVideos',files:'amvPickFiles'};
+    $(map[b.dataset.pick]).click();
+  });
+  ['amvPickCamera','amvPickPhotos','amvPickVideos','amvPickFiles'].forEach(id=>{
+    $(id).addEventListener('change',e=>{
+      const files=[...e.target.files]; if(!files.length)return;
+      window.AMVORYA_FILES=files.map(f=>f.name);
+      $('amvComposerOut').textContent='مرفق: '+window.AMVORYA_FILES.join('، ');
+      const input=$('amvChatIn'); if(input&&!input.value)input.value='حلّل هذه المرفقات: '+window.AMVORYA_FILES.join('، ');
+    });
+  });
+  const submit=form.querySelector('button[type=submit]');
+  if(submit){submit.textContent='⬆';submit.style.cssText='background:#c75109;color:#fff;border-radius:50%;width:44px;height:44px;font-size:20px'}
+}
+setTimeout(init,500);
+})();
