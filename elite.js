@@ -1,0 +1,68 @@
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 10 elite Hermes agents — each mapped to real installed skills, tested locally, not by talk.
+window.AMVORYA_ELITE=[
+ {name:'نبراس — قائد Hermes',mission:'يقسم المهمة، يوزع على التسعة، يجمع النتيجة، ويوقف عند بوابة الموافقة قبل أي إرسال أو دفع أو حذف.',skills:['arena-astra-free-ar','addy-spec-driven-development']},
+ {name:'الباحث المدقق',mission:'يتحقق من كل ادعاء «مجاني» بمصدر أولي وحدوده الحقيقية قبل أي تثبيت.',skills:['arena-evaluator','youtube-intelligence']},
+ {name:'المبرمج',mission:'يبني بأصغر تغيير كامل، يعيد استعمال الموجود، ويختبر قبل التسليم.',skills:['addy-test-driven-development','addy-debugging-and-error-recovery']},
+ {name:'مراجع المخاطر والأمان',mission:'يفحص الأسرار والصلاحيات والحقن قبل أي نشر أو ربط.',skills:['addy-security-and-hardening','cloudflare-security-audit']},
+ {name:'المصمم العربي',mission:'واجهات عربية RTL قوية بلا شريط جانبي وبلا مظهر آلي.',skills:['arabic-design-ar','anthropic-frontend-design']},
+ {name:'صانع الفيديو وNEDORA',mission:'رسوم أصلية آمنة ووثائقيات بلا تكرار، نشر بموافقة فقط.',skills:['nedora-kids-motion-style','yt-seo']},
+ {name:'المسوّق والبائع',mission:'عروض تجار واتساب بالدارجة والدينار، أول إشارة دفع قبل أي مشروع جديد.',skills:['mkt-content-strategy','mkt-ai-seo']},
+ {name:'محلل المال وCOD',mission:'هامش ومرتجعات وسعر بيع بالدينار قبل أي قرار شراء أو بيع.',skills:['content-experiment-analytics','claude-content-team-14-ar']},
+ {name:'الصوت واللغة',mission:'تعليق صوتي وترجمة بحدود الترخيص الحقيقية، بلا صرف كريديت بلا موافقة.',skills:['elevenlabs-ar','arabic-design-ar']},
+ {name:'مدير المشاريع والنشر',mission:'يتتبع NEXORA وأتمتك ومتجر واتساب وNEDORA وAMVORYA حتى نتيجة مثبتة.',skills:['addy-shipping-and-launch','replica-test']}
+];
+function renderElite(){
+  const grid=$('eliteGrid'); if(!grid) return;
+  grid.innerHTML=window.AMVORYA_ELITE.map((a,i)=>`<article class="card conn"><h3>${i+1}. ${esc(a.name)}</h3><p>${esc(a.mission)}</p><p class="muted" dir="ltr">${a.skills.map(esc).join(' · ')}</p><button data-elite-test="${i}">▶ اختبره الآن</button> <span id="eliteOut${i}" aria-live="polite"></span></article>`).join('');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-elite-test]'); if(!b) return;
+  const a=window.AMVORYA_ELITE[+b.dataset.eliteTest];
+  const cat=(window.AMVORYA_CATALOG||{}).skills||[];
+  const found=a.skills.filter(s=>cat.some(x=>x.name===s));
+  const out=$('eliteOut'+b.dataset.eliteTest);
+  out.textContent=found.length===a.skills.length
+    ?`✓ نجح: مهارتاه مثبتتان فعلاً في الكتالوج (${found.join(' + ')})`
+    :`✗ ناقص: ${a.skills.filter(s=>!found.includes(s)).join(', ')}`;
+});
+// Transparent router: task type -> real route + honest limit, before any execution.
+window.AMVORYA_ROUTES={
+ 'برمجة':'OpenCode هاتف (Ember 1.1 مجاني) ← Arena arena-auto بموافقة ← Codex CLI بحصة',
+ 'بحث':'Muse + بحث ويب ← Arena Direct بموافقة كلفة',
+ 'كتابة عربية':'Muse ← ChatGPT Plus حتى 2027-01-15 ← Sonnet 5.6 مجاني بحدود',
+ 'صوت':'ElevenLabs مربوط — توليد بموافقة كلفة فقط، المجاني بلا ترخيص تجاري',
+ 'فيديو':'Flow/Higgsfield بحدودهما — توليد Muse محجوب إقليمياً 403، لا ادعاء',
+ 'محلي بلا إنترنت':'21 وظيفة محلية + فهرس 412 مهارة داخل التطبيق'
+};
+function renderRouter(){
+  const el=$('routerOut'); if(!el) return;
+  el.innerHTML=Object.entries(window.AMVORYA_ROUTES).map(([k,v])=>`<article class="card"><h3>${esc(k)}</h3><p>${esc(v)}</p></article>`).join('');
+}
+// Arabic blind battle: vote locally, leaderboard from your own votes only.
+const BATTLE=['Muse Ember 1.1 (مجاني)','Claude Sonnet 5.6 (مجاني بحدود)','GPT-6 Luna (مجاني)','DeepSeek V4.1 Flash (مجاني)','Kimi K3','arena-auto (رصيد router)'];
+function battlePair(){
+  const a=BATTLE[Math.floor(Math.random()*BATTLE.length)];
+  let b=a; while(b===a) b=BATTLE[Math.floor(Math.random()*BATTLE.length)];
+  return [a,b];
+}
+let pair=battlePair();
+function renderBattle(){
+  const el=$('battleOut'); if(!el) return;
+  const votes=JSON.parse(localStorage.getItem('amv_battle')||'{}');
+  const board=Object.entries(votes).sort((x,y)=>y[1]-x[1]).map(([k,v])=>`<li>${esc(k)} — ${v} صوتاً منك</li>`).join('');
+  el.innerHTML=`<p>أي مسار تفضّله لمهمتك القادمة؟ صوتك يبني لوحتك العربية الخاصة، لا لوحة وهمية.</p>
+   <button data-battle="0">${esc(pair[0])}</button> <button data-battle="1">${esc(pair[1])}</button>
+   ${board?`<ul>${board}</ul>`:'<p class="muted">لا أصوات بعد.</p>'}`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-battle]'); if(!b) return;
+  const votes=JSON.parse(localStorage.getItem('amv_battle')||'{}');
+  votes[pair[+b.dataset.battle]]=(votes[pair[+b.dataset.battle]]||0)+1;
+  localStorage.setItem('amv_battle',JSON.stringify(votes));
+  pair=battlePair(); renderBattle();
+});
+renderElite(); renderRouter(); renderBattle();
+})();
