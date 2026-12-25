@@ -40,6 +40,7 @@ form{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px so
 <button data-brain="skills">🧩 المهارات</button>
 <button data-brain="paths">🛤️ المسارات</button>
 <button data-brain="future">🔮 اختراعات مستقبلية</button>
+<button data-brain="y2027">🚀 مستقبل 2027</button>
 </div>
 <div class="chips">
 <button data-q="أريد نشر مشروعي على GitHub">نشر على GitHub</button>
@@ -84,6 +85,7 @@ document.querySelectorAll('[data-brain]').forEach(b=>b.onclick=()=>{
   if(kind==='skills')html='◆ <b>'+C.skills.length+' مهارة مثبتة:</b><br>'+C.skills.slice(0,12).map(s=>'<span dir="ltr">'+esc(s.name)+'</span>').join(' · ')+'<br><button onclick="location.href=\'full.html#skills\'">كل المهارات والتشغيل</button>';
   if(kind==='paths')html='◆ <b>المسارات:</b><br>المسار الواحد: GitHub + Muse + OpenCode + ChatGPT معاً، الوكيل يبحث ويختار المهارة.<br>مسار الدخل: واتساب 20 مجاناً ثم 25 دج/طلب.<br>مسار NEDORA: أطفال أولاً، أصالة، لا تكرار.<br>مسار السرب: مليون وكيل بالتناوب، 10 آلاف كل دورة.';
   if(kind==='future')html='◆ <b>اختراعاتنا المستقبلية:</b><br>وكيل يجد المهارة دون بحث المستخدم، حساب GitHub لكل مستخدم لوحده، معركة عربية عمياء بين النماذج، سرب مليون وكيل بالتناوب الحتمي، وذاكرة محلية تحفظ كل شيء دون خادم.';
+  if(kind==='y2027')html='◆ <b>مهارات وارتباطات وتثبيتات مستقبل 2027:</b><br>رخصة قيادة AI 2027 ببوابة مشروع، هرم AI التعليمي، أفضل مشاريع 2027 بلا ميزانية، وكلاء برمجة سحابيون، فيديو بالكود، صوت NEDORA، ومحركات الدخل: أتمتك ومتجر واتساب وNEDORA.<br>كلها مثبتة عند نبراس وتعمل في المسار الواحد، والجديد يُثبّت عند Muse وChatGPT معاً.';
   $('log').innerHTML+='<div class="me">'+b.textContent+'</div><div class="ai">'+html+'</div>';$('log').scrollTop=$('log').scrollHeight;b.style.background='#c75109';b.style.color='#fff';
 });
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.q;$('form').dispatchEvent(new Event('submit',{cancelable:true}))});
