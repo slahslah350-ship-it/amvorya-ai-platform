@@ -22,8 +22,7 @@
     <bdi>AMVORYA</bdi>
   </a>
   <nav class="topnav" aria-label="رئيسي">
-    <a href="#home">الرئيسية</a><a href="#agents">الوكلاء</a><a href="#hermes">Hermes</a>
-    <a href="#sections">الأقسام</a><a href="#chat">المحادثة</a><a href="#download">التطبيق</a>
+    <a href="#home">الرئيسية</a><a href="#dashboard">لوحة القيادة</a><a href="#agents">الوكلاء</a><a href="#hermes">Hermes</a><a href="#skills">المهارات</a><a href="#models">النماذج</a><a href="#connections">الارتباطات</a><a href="#chat">المحادثة</a><a href="#download">التطبيق</a>
   </nav>
   <div class="top-actions">
     <button id="langBtn" type="button">EN</button>
@@ -32,19 +31,11 @@
 </header>
 
 <div class="shell">
-<aside class="sidebar" aria-label="أقسام AMVORYA">
-  <a href="#home">⌂ الرئيسية</a><a href="#chat">◐ محادثة ذكية</a><a href="#agents">✦ الوكلاء</a>
-  <a href="#hermes">⬡ منسّق Hermes</a><a href="#sections">▦ مساحة العمل</a><a href="#sections">⌕ البحث العميق</a>
-  <a href="#sections">▤ الدورات</a><a href="#sections">⬔ السوق</a><a href="#sections">⬖ الأعمال والدخل</a>
-  <a href="#sections">▥ المعرفة</a><a href="#tools">⚒ الأدوات</a><a href="#download">⬇ التطبيق والحاسوب</a>
-  <a href="#settings">⚙ الإعدادات</a>
-  <div class="side-stat"><strong id="sideCount">1,000,000</strong><span>وكيل افتراضي قابل للتنشيط</span></div>
-</aside>
 
 <main id="home">
   <section class="hero">
     <div class="hero-text">
-      <p class="kicker">GLOBAL AI PLATFORM · منصة ذكاء عربية عالمية</p>
+      <p class="kicker">GLOBAL AI PLATFORM · منصة ذكاء عربية عالمية · <span class="badge">الإصدار 3.0 — 2026-12-25</span></p>
       <h1><bdi>AMVORYA</bdi></h1>
       <h2>عالم أذكى، للجميع.</h2>
       <p>مليون وكيل افتراضي قابل للتنشيط، يقودهم منسّق <bdi>Hermes</bdi> لاختيار الفريق الصحيح لمهمتك: بحث، بناء، تجارة، محتوى، برمجة وأعمال — بموافقتك قبل أي فعل خارجي.</p>
@@ -54,9 +45,9 @@
       </div>
       <div class="stats">
         <div><strong>1,000,000</strong><span>وكيل في السجل</span></div>
-        <div><strong>25×40×20×10×5</strong><span>تركيبة حتمية</span></div>
-        <div><strong>5–12</strong><span>وكيلاً نشطاً لكل مهمة</span></div>
-        <div><strong>0 دج</strong><span>للبدء</span></div>
+        <div><strong id="statSkills">412</strong><span>مهارة مثبتة كاملة</span></div>
+        <div><strong id="statModels">38</strong><span>نموذجاً بحالته الحقيقية</span></div>
+        <div><strong id="statTools">47</strong><span>أداة وارتباطاً</span></div>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -84,6 +75,28 @@
       <button data-task="برمج تطبيق أندرويد خفيف">تطبيق أندرويد</button>
       <button data-task="اكتب عرض خدمة ذكاء اصطناعي لمتجر">عرض خدمة</button>
     </div>
+  </section>
+
+
+  <section id="dashboard" class="panel">
+    <div class="panel-head"><h2>◆ لوحة القيادة</h2><span class="badge">حالة حقيقية — 2026-12-25</span></div>
+    <div class="stats">
+      <div><strong>1,370,000+</strong><span>مهمة سرب منجزة بالتناوب</span></div>
+      <div><strong>370,000</strong><span>مؤشر التناوب من المليون</span></div>
+      <div><strong id="dashFav">0</strong><span>مهارة في مفضلتك ★</span></div>
+      <div><strong id="dashHist">0</strong><span>تشغيل مهارة محفوظ عندك</span></div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <article class="card"><h3>NEXORA TEAM OS</h3><p>العمل الأول: اختبارات 243/243، يعمل على الهاتف.</p><button data-task="طوّر NEXORA TEAM OS خطوة واحدة قابلة للاختبار">مهمة Hermes</button></article>
+      <article class="card"><h3>متجر واتساب</h3><p>أول 20 طلباً مؤكداً مجاناً ثم 25 دج/طلب — بانتظار أول إشارة دفع.</p><button data-task="اكتب رسالة تاجر واتساب قصيرة بالدارجة لعرض تأكيد الطلبات">مهمة Hermes</button></article>
+      <article class="card"><h3>NEDORA Kids + Studios</h3><p>رسوم أصلية آمنة ووثائقيات، نشر بموافقة فقط.</p><button data-task="اصنع خطة حلقة NEDORA أطفال أصلية بلا تكرار">مهمة Hermes</button></article>
+      <article class="card"><h3>AMVORYA 3.0</h3><p>412 مهارة، 38 نموذجاً، 47 أداة وارتباطاً، سرب كل 6 ساعات.</p><button data-task="راجع AMVORYA واقترح تحسيناً واحداً عالي القيمة">مهمة Hermes</button></article>
+    </div>
+    <form id="globalForm" class="ask" style="margin:16px 0 0">
+      <input id="globalSearch" type="search" placeholder="بحث شامل واحد: مهارة، نموذج، أداة، ارتباط… مثال: elevenlabs أو يوتيوب" autocomplete="off">
+      <button type="submit">ابحث في كل شيء</button>
+    </form>
+    <div id="globalOut" class="grid" style="margin-top:12px" aria-live="polite"></div>
   </section>
 
   <section id="hermes" class="panel">
@@ -147,7 +160,7 @@
     <h2>⬇ التطبيق وبرنامج الحاسوب</h2>
     <div class="cards two">
       <article class="card"><h3>تطبيق الهاتف</h3><p>هذا الموقع نفسه تطبيق PWA: من Chrome اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». يعمل دون اتصال للقشرة وسجل الوكلاء.</p><button id="installBtn2" type="button">تثبيت الآن</button></article>
-      <article class="card"><h3>برنامج الحاسوب</h3><p>حزمة AMVORYA للحاسوب: خادم محلي خفيف بلا مكتبات، يفتح المنصة في متصفحك على 127.0.0.1 فقط.</p><a class="btn" href="https://github.com/slahslah350-ship-it/amvorya-ai-platform/archive/refs/heads/main.zip" download>تنزيل حزمة الحاسوب</a></article>
+      <article class="card"><h3>برنامج الحاسوب</h3><p>حزمة AMVORYA للحاسوب: خادم محلي خفيف بلا مكتبات، يفتح المنصة في متصفحك على 127.0.0.1 فقط.</p><a class="btn" href="AMVORYA-Desktop.zip" download>تنزيل حزمة الحاسوب</a></article>
     </div>
   </section>
 
@@ -163,11 +176,14 @@
   </section>
 
 
-  <section id="skills"><h2>كل المهارات المثبتة</h2><p class="muted">مهارات Muse وOpenCode والهاتف كاملة داخل AMVORYA — ابحث، صفِّ، واستعمل أي مهارة في مهمة Hermes.</p>
-    <div class="filters"><input id="skillSearch" type="search" placeholder="ابحث عن مهارة…"><select id="skillCat"></select><select id="skillSrc"><option value="">كل المصادر</option><option>Muse</option><option>OpenCode</option></select><b id="skillCount"></b></div>
+  <section id="skills"><h2>كل المهارات المثبتة</h2><p class="muted">412 مهارة كاملة من Muse ونظامها وOpenCode — ابحث، صفِّ، شغّل أي مهارة كوظيفة، وعلّم ★ للمفضلة.</p>
+    <div class="filters"><input id="skillSearch" type="search" placeholder="ابحث عن مهارة…"><select id="skillCat"></select><select id="skillSrc"><option value="">كل المصادر</option><option>Muse</option><option>OpenCode</option><option value="نظام">نظام</option></select><button id="favOnly" type="button">★ المفضلة فقط</button><b id="skillCount"></b></div>
     <div id="skillGrid" class="grid"></div></section>
-  <section id="models"><h2>النماذج</h2><p class="muted">كل نموذج مجرّب بحالته الحقيقية وحدوده — المجاني مجاني بحدوده، والمدفوع لا يعمل بلا موافقة.</p><div id="modelGrid" class="grid"></div></section>
-  <section id="tools"><h2>الأدوات والموصلات</h2><div id="toolGrid" class="grid"></div></section>
+  <section id="models"><h2>النماذج — 38</h2><p class="muted">كل نموذج مجرّب بحالته الحقيقية وحدوده — المجاني مجاني بحدوده، والمدفوع لا يعمل بلا موافقة.</p>
+    <div class="filters" id="modelFilters"><button data-access="" class="primary">الكل</button><button data-access="free">مجاني</button><button data-access="local">محلي</button><button data-access="relay">وسيط</button><button data-access="paid">مدفوع</button><b id="modelCount"></b></div>
+    <div id="modelGrid" class="grid"></div></section>
+  <section id="connections"><h2>الارتباطات المتصلة فعلاً</h2><p class="muted">خدمات مربوطة بحسابك وتعمل من Muse — الإرسال والنشر والصرف بموافقتك دائماً.</p><div id="connGrid" class="grid"></div></section>
+  <section id="tools"><h2>الأدوات والموصلات — 47</h2><div id="toolGrid" class="grid"></div></section>
   <section id="compare"><h2>المقارنات الصادقة</h2><div id="compareWrap"></div></section>
   <section id="projects"><h2>المشاريع</h2><div class="grid">
     <article class="card"><h3>NEXORA TEAM OS</h3><p>منصة فريق وكلاء بأقسام منظمة واختبارات ناجحة، تعمل على الهاتف.</p></article>
@@ -181,9 +197,15 @@
     <article class="card"><h3>البداية</h3><p><b>4$ / شهر</b> أو 40$ / سنة</p><p class="muted">سعر معتمد من وثائق المنصة، الدفع غير مفعّل بعد.</p></article>
     <article class="card"><h3>الاحترافية</h3><p><b>10$ / شهر</b> أو 100$ / سنة</p><p class="muted">لا يُخصم شيء الآن؛ التفعيل بعد بوابة دفع موثقة وموافقة المالك.</p></article>
   </div></section>
-  <footer>
+<section id="packs"><h2>حزم المحتوى الكاملة داخل التطبيق</h2><div class="grid">
+    <article class="card"><h3>412 مهارة كاملة</h3><p>نصوص كل المهارات داخل التطبيق (3MB) قابلة للقراءة والتشغيل والنسخ دون إنترنت.</p></article>
+    <article class="card"><h3>حزم المهارات المضغوطة</h3><p>ملفات مهارات Muse والنظام وOpenCode بسكربتاتها، مضغوطة بذكاء ليبقى التطبيق بين 7 و15MB بمحتوى حقيقي.</p></article>
+    <article class="card"><h3>فيديو تعريفي</h3><p><video controls preload="none" width="100%" src="intro.mp4"></video></p></article>
+    <article class="card"><h3>التصميم المرجعي</h3><p><img src="design-light.png" style="width:100%;border-radius:10px" alt="AMVORYA"></p></article>
+    </div></section>
+    <footer>
     <p><bdi>AMVORYA</bdi> — مليون وكيل افتراضي قابل للتنشيط، لا مليون عملية متزامنة. التشغيل الفعلي فريق صغير لكل مهمة، وبموافقتك قبل أي فعل خارجي.</p>
-    <p class="muted">نسخة إطلاق آمنة: بلا حسابات، بلا دفع، بلا قاعدة بيانات زوار.</p>
+    <p class="muted">AMVORYA 3.0 — نسخة آمنة: بلا حسابات زوار، بلا دفع، بلا قاعدة بيانات زوار. الارتباطات تعمل من Muse بموافقة المالك.</p>
   </footer>
 </main>
 </div>
@@ -192,6 +214,8 @@
   <a href="#hermes">⬡<span>Hermes</span></a><a href="#chat">◐<span>محادثة</span></a><a href="#download">⬇<span>التطبيق</span></a>
 </nav>
 <script src="app.js"></script>
+<script src="engine.js"></script>
+<script src="nabras.js"></script>
 <!-- catalog-data.js + catalog.js load lazily from app.js when #skills nears the viewport -->
 </body>
 </html>

@@ -73,6 +73,14 @@ const F={
  'حاسبة ربح COD (سعر,تكلفة,توصيل,نسبة مرتجع%)':t=>{const[p,c,d,r]=t.split(/[,\s]+/).map(Number);const ok=p*(1-r/100);return `ربح الطلب المؤكد: ${p-c-d} دج\nالمتوقع بعد المرتجعات: ${Math.round(ok-c-d)} دج لكل طلب`;},
  'خصم ونسبة (سعر,نسبة%)':t=>{const[p,r]=t.split(/[,\s]+/).map(Number);return `بعد الخصم: ${Math.round(p*(1-r/100))}\nوفّرت: ${Math.round(p*r/100)}`;},
  'لوحة ألوان من كلمة':t=>{let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))%360;return [0,40,80,180,220].map(o=>`hsl(${(h+o)%360},65%,55%)`).join('\n');},
+ 'خطة محتوى 7 أيام':t=>['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'].map((d,i)=>d+': '+t+' — زاوية '+(i+1)+' (تعليم/قصة/خطأ شائع/مقارنة/سؤال/كواليس/ملخص)').join('\n'),
+ 'عناوين يوتيوب من موضوع':t=>[`كيف ${t} خطوة بخطوة؟`,`${t}: 7 أخطاء تدمّر نتيجتك`,`جرّبت ${t} لمدة 30 يوماً — النتيجة`,`${t} للمبتدئين في 10 دقائق`,`سرّ ${t} الذي لا يخبرك به أحد`].join('\n'),
+ 'مولّد أسماء مشاريع':t=>['NEX','AMV','NED','MAS','ZOR','VEL','ORQ','TAM'].map(p=>p+'-'+t.trim().toUpperCase().replace(/\s+/g,'')).join('\n'),
+ 'هامش وسعر بيع (تكلفة,هامش%)':t=>{const[c,m]=t.split(/[,\s]+/).map(Number);const p=Math.round(c*(1+m/100));return `سعر البيع: ${p} دج\nالربح: ${p-c} دج`;},
+ 'تقسيم مبلغ (مبلغ,عدد)':t=>{const[a,n]=t.split(/[,\s]+/).map(Number);return `لكل واحد: ${Math.floor(a/n)} دج\nالباقي: ${a%n} دج`;},
+ 'منسّق نص عربي':t=>t.replace(/\s+/g,' ').replace(/\s+([،.؟!])/g,'$1').replace(/([،.؟!])(\S)/g,'$1 $2').trim(),
+ 'كلمات مفتاحية من نص':t=>{const f={};t.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>3).forEach(w=>f[w]=(f[w]||0)+1);return Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,15).map(([w,n])=>w+' ×'+n).join('\n')||'لا كلمات';},
+ 'قائمة مهام من سطور':t=>t.split('\n').filter(Boolean).map((l,i)=>(i+1)+'. ☐ '+l.trim()).join('\n'),
  'تحويل حالة النص':t=>`UPPER: ${t.toUpperCase()}\nlower: ${t.toLowerCase()}\nTitle: ${t.replace(/\b\w/g,c=>c.toUpperCase())}`,
 };
 function toolbox(){
