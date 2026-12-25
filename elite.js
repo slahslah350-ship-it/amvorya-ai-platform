@@ -66,3 +66,28 @@ document.addEventListener('click',e=>{
 });
 renderElite(); renderRouter(); renderBattle();
 })();
+// AMVORYA 3.2: Canvas-like editor + local memory + tasks (features matched from GPT/Claude, local & free)
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderStudio(){
+  const el=$('studioOut'); if(!el) return;
+  const mem=JSON.parse(localStorage.getItem('amv_memory')||'[]');
+  const tasks=JSON.parse(localStorage.getItem('amv_tasks')||'[]');
+  el.innerHTML=`
+   <article class="card"><h3>محرر AMVORYA</h3><textarea id="canvasText" rows="6" style="width:100%" placeholder="اكتب هنا… يحفظ تلقائياً عندك">${esc(localStorage.getItem('amv_canvas')||'')}</textarea>
+   <button id="canvasDl">تنزيل .txt</button> <span id="canvasCount" class="muted"></span></article>
+   <article class="card"><h3>ذاكرة محلية</h3><input id="memIn" placeholder="حقيقة أو تفضيل لحفظه" style="width:100%"><button id="memAdd">احفظ في الذاكرة</button>
+   <ul>${mem.map(m=>`<li>${esc(m)}</li>`).join('')||'<li class="muted">فارغة</li>'}</ul></article>
+   <article class="card"><h3>مهامي</h3><input id="taskIn" placeholder="مهمة جديدة" style="width:100%"><button id="taskAdd">أضف مهمة</button>
+   <ul>${tasks.map((t,i)=>`<li>${t.done?'✓':'☐'} ${esc(t.t)} <button data-task-done="${i}">تم</button></li>`).join('')||'<li class="muted">لا مهام</li>'}</ul></article>`;
+  const ct=$('canvasText');
+  const count=()=>{$('canvasCount').textContent=ct.value.trim()?ct.value.trim().split(/\s+/).length+' كلمة':''};
+  ct.addEventListener('input',()=>{localStorage.setItem('amv_canvas',ct.value);count()}); count();
+  $('canvasDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ct.value],{type:'text/plain'}));a.download='amvorya-canvas.txt';a.click()};
+  $('memAdd').onclick=()=>{const v=$('memIn').value.trim();if(!v)return;mem.push(v);localStorage.setItem('amv_memory',JSON.stringify(mem));renderStudio()};
+  $('taskAdd').onclick=()=>{const v=$('taskIn').value.trim();if(!v)return;tasks.push({t:v,done:false});localStorage.setItem('amv_tasks',JSON.stringify(tasks));renderStudio()};
+  el.querySelectorAll('[data-task-done]').forEach(b=>b.onclick=()=>{tasks[+b.dataset.taskDone].done=true;localStorage.setItem('amv_tasks',JSON.stringify(tasks));renderStudio()});
+}
+renderStudio();
+})();
