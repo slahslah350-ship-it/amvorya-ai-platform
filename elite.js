@@ -223,3 +223,37 @@ function renderShell(){
 }
 renderShell();
 })();
+// Attachments like Muse/ChatGPT/Claude/Arena: files & images in chat, read locally only.
+(function(){
+const $=id=>document.getElementById(id);
+function init(){
+  const form=$('amvChatForm'); if(!form||$('amvAttach'))return;
+  const bar=document.createElement('div');
+  bar.innerHTML=`<button type="button" id="amvAttach">📎 ملفات وصور</button>
+   <input type="file" id="amvFiles" multiple accept="image/*,.txt,.md,.pdf,.zip,.json,.csv" hidden>
+   <button type="button" id="amvVoice">🎙️ صوت</button>
+   <span id="amvAttachOut" class="muted" aria-live="polite"></span><div id="amvThumbs" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>`;
+  form.parentNode.insertBefore(bar,form);
+  $('amvAttach').onclick=()=>$('amvFiles').click();
+  $('amvFiles').addEventListener('change',e=>{
+    const files=[...e.target.files];
+    window.AMVORYA_FILES=files.map(f=>f.name);
+    $('amvAttachOut').textContent=files.length?files.length+' ملفاً مرفقاً: '+window.AMVORYA_FILES.join('، '):'';
+    $('amvThumbs').innerHTML='';
+    files.filter(f=>f.type.startsWith('image/')).forEach(f=>{
+      const img=document.createElement('img');img.src=URL.createObjectURL(f);img.alt=f.name;
+      img.style.cssText='width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid #e8dcc4';
+      $('amvThumbs').appendChild(img);
+    });
+    const input=$('amvChatIn');
+    if(input&&files.length&&!input.value)input.value='حلّل هذه الملفات: '+window.AMVORYA_FILES.join('، ');
+  });
+  $('amvVoice').onclick=()=>{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){$('amvAttachOut').textContent='الإملاء الصوتي غير متاح في هذا المتصفح';return}
+    const r=new SR();r.lang='ar-DZ';r.onresult=e=>{$('amvChatIn').value=e.results[0][0].transcript};r.start();
+    $('amvAttachOut').textContent='تكلم الآن…';
+  };
+}
+setTimeout(init,300);
+})();
