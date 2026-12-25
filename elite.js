@@ -131,3 +131,34 @@ function renderFinder(){
 }
 renderFinder();
 })();
+// AMVORYA: each user connects their OWN accounts separately — keys stay in their browser only.
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderAccount(){
+  const el=$('accountOut'); if(!el) return;
+  const gh=localStorage.getItem('amv_gh_user')||'';
+  const ep=localStorage.getItem('amv_ep_url')||'';
+  el.innerHTML=`
+   <article class="card"><h3>GitHub الخاص بك</h3><input id="ghUser" placeholder="اسم مستخدم GitHub" value="${esc(gh)}" style="width:100%">
+   <button id="ghSave">اربط حسابي</button> <span id="ghOut" class="muted">${gh?'مرتبط محلياً: github.com/'+esc(gh):''}</span></article>
+   <article class="card"><h3>نقطة نموذجك الخاصة</h3><input id="epUrl" placeholder="https://…/v1 (Arena أو OpenRouter أو محلي)" value="${esc(ep)}" style="width:100%">
+   <input id="epModel" placeholder="اسم النموذج" value="${esc(localStorage.getItem('amv_ep_model')||'')}" style="width:100%">
+   <input id="epKey" type="password" placeholder="مفتاحك — يبقى في متصفحك فقط" style="width:100%">
+   <button id="epSave">احفظ واختبر</button> <button id="epClear">امسح حسابي من هذا الجهاز</button> <span id="epOut" class="muted" aria-live="polite"></span></article>
+   <article class="card"><h3>كيف يعمل عالمياً؟</h3><p>كل مستخدم يربط حساباته وحده: مهارات AMVORYA الـ412 والوكلاء العشرة للجميع، ومفاتيح كل واحد عنده في جهازه لا عندنا ولا عند غيره. لا حساب مركزي ولا مفاتيح مشتركة.</p></article>`;
+  $('ghSave').onclick=()=>{const v=$('ghUser').value.trim();if(!v)return;localStorage.setItem('amv_gh_user',v);renderAccount()};
+  $('epSave').onclick=async()=>{
+    const url=$('epUrl').value.trim().replace(/\/$/,''),model=$('epModel').value.trim(),key=$('epKey').value.trim();
+    if(!url){$('epOut').textContent='أدخل الرابط أولاً';return}
+    localStorage.setItem('amv_ep_url',url);localStorage.setItem('amv_ep_model',model);
+    if(key)localStorage.setItem('amv_ep_key',key);
+    $('epOut').textContent='جارٍ الاختبار…';
+    try{const r=await fetch(url+'/models',{headers:key?{Authorization:'Bearer '+key}:{}});
+      $('epOut').textContent=r.ok?'✓ حسابك يعمل — الوكلاء سيستعملونه لتشغيل المهارات':'رد الخادم '+r.status+' — تحقق من الرابط والمفتاح';
+    }catch(e){$('epOut').textContent='تعذر الوصول — تحقق من الرابط والإنترنت'}
+  };
+  $('epClear').onclick=()=>{['amv_gh_user','amv_ep_url','amv_ep_model','amv_ep_key'].forEach(k=>localStorage.removeItem(k));renderAccount()};
+}
+renderAccount();
+})();
