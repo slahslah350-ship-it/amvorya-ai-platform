@@ -56,3 +56,10 @@ footer{color:var(--muted);padding:26px 6px 90px;text-align:center}
 .skill button{padding:7px 13px;min-height:38px}
 #globalForm{display:flex;gap:10px}#globalForm input{flex:1}
 @media(max-width:640px){#globalForm{flex-direction:column}}
+.shellbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#1c1610,#3a2a16);color:#f6f0e6;padding:14px 16px;border-radius:16px}
+.shellbar select{flex:1;min-width:180px;padding:10px;border-radius:10px}
+.iconnav{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:12px 0}
+.iconnav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;background:#fff;border:1px solid #e8dcc4;border-radius:14px;text-decoration:none;color:#1c1610;font-size:20px}
+.iconnav a span{font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){.iconnav{grid-template-columns:repeat(4,1fr)}}

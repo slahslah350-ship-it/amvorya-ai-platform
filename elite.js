@@ -189,3 +189,37 @@ function renderChat(){
 }
 renderChat();
 })();
+// AMVORYA shell like a modern AI app: model picker, icon nav, chat first.
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderShell(){
+  const el=$('shellOut'); if(!el) return;
+  const models=(window.AMVORYA_CATALOG||{}).models||[];
+  const saved=localStorage.getItem('amv_model')||'';
+  el.innerHTML=`
+   <div class="shellbar">
+     <strong>◆ AMVORYA AI</strong>
+     <select id="modelPick" aria-label="اختر النموذج">${models.map(m=>`<option ${m.name===saved?'selected':''}>${esc(m.name)}</option>`).join('')}</select>
+     <span class="badge" id="modelState"></span>
+   </div>
+   <nav class="iconnav">
+     <a href="#amvchat">💬<span>محادثة</span></a><a href="#elite">◆<span>الوكلاء</span></a><a href="#skills">🧩<span>المهارات</span></a>
+     <a href="#models">🤖<span>النماذج</span></a><a href="#connections">🔗<span>الارتباطات</span></a><a href="#account">👤<span>حسابك</span></a>
+     <a href="#dashboard">📊<span>اللوحة</span></a><a href="#studio">✍️<span>الاستوديو</span></a>
+   </nav>
+   <div class="chips">
+     <button data-chip="أريد نشر مشروعي على GitHub">نشر على GitHub</button>
+     <button data-chip="اصنع حلقة أطفال NEDORA">حلقة NEDORA</button>
+     <button data-chip="أريد بيع منتج عبر واتساب">بيع واتساب</button>
+     <button data-chip="ابنِ لي تطبيق أندرويد">تطبيق أندرويد</button>
+   </div>`;
+  const pick=$('modelPick');
+  const state=()=>{const m=models.find(x=>x.name===pick.value);$('modelState').textContent=m?(m.access+' · '+m.status):'';localStorage.setItem('amv_model',pick.value)};
+  pick.addEventListener('change',state); state();
+  el.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{
+    const input=$('amvChatIn'); if(input){input.value=b.dataset.chip;document.getElementById('amvchat').scrollIntoView({behavior:'smooth'});input.focus();}
+  });
+}
+renderShell();
+})();
