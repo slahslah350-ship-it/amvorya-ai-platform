@@ -34,6 +34,12 @@ form{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px so
 </nav>
 <div id="modelChips" style="display:flex;gap:8px;overflow:auto;padding:10px 14px"></div>
 <div id="log"><div class="ai">◆ أنا نبراس داخل AMVORYA.<br>اكتب ما تريد فقط، وأنا أجد المهارة والوكيل المناسبين.<br><span class="muted">412 مهارة · 80 نموذجاً · 10 وكلاء</span></div></div>
+<div class="chips" id="brainChips">
+<button data-brain="comparisons">📊 المقارنات</button>
+<button data-brain="skills">🧩 المهارات</button>
+<button data-brain="paths">🛤️ المسارات</button>
+<button data-brain="future">🔮 اختراعات مستقبلية</button>
+</div>
 <div class="chips">
 <button data-q="أريد نشر مشروعي على GitHub">نشر على GitHub</button>
 <button data-q="أريد بيع منتج عبر واتساب">بيع واتساب</button>
@@ -70,6 +76,14 @@ document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{$('plusMenu')
 $('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){alert('الإملاء غير متاح هنا');return}const r=new SR();r.lang='ar-DZ';
   r.onresult=e=>$('q').value=e.results[0][0].transcript;r.start();};
+document.querySelectorAll('[data-brain]').forEach(b=>b.onclick=()=>{
+  const kind=b.dataset.brain;let html='';
+  if(kind==='comparisons')html='◆ <b>نتائج المقارنات والتحليلات:</b>'+(C.comparisons||[]).map(c=>'<br><br><b>'+esc(c.title_ar)+'</b><br>'+esc(c.verdict_ar)).join('');
+  if(kind==='skills')html='◆ <b>'+C.skills.length+' مهارة مثبتة:</b><br>'+C.skills.slice(0,12).map(s=>'<span dir="ltr">'+esc(s.name)+'</span>').join(' · ')+'<br><button onclick="location.href=\'full.html#skills\'">كل المهارات والتشغيل</button>';
+  if(kind==='paths')html='◆ <b>المسارات:</b><br>المسار الواحد: GitHub + Muse + OpenCode + ChatGPT معاً، الوكيل يبحث ويختار المهارة.<br>مسار الدخل: واتساب 20 مجاناً ثم 25 دج/طلب.<br>مسار NEDORA: أطفال أولاً، أصالة، لا تكرار.<br>مسار السرب: مليون وكيل بالتناوب، 10 آلاف كل دورة.';
+  if(kind==='future')html='◆ <b>اختراعاتنا المستقبلية:</b><br>وكيل يجد المهارة دون بحث المستخدم، حساب GitHub لكل مستخدم لوحده، معركة عربية عمياء بين النماذج، سرب مليون وكيل بالتناوب الحتمي، وذاكرة محلية تحفظ كل شيء دون خادم.';
+  $('log').innerHTML+='<div class="ai">'+html+'</div>';$('log').scrollTop=$('log').scrollHeight;
+});
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.q;$('form').requestSubmit()});
 $('form').addEventListener('submit',e=>{
   e.preventDefault();const q=$('q').value.trim();if(!q)return;$('q').value='';
@@ -77,9 +91,25 @@ $('form').addEventListener('submit',e=>{
   const words=q.toLowerCase().split(/\s+/).filter(w=>w.length>2);
   const top=C.skills.map(s=>({s,sc:words.reduce((a,w)=>a+((s.name+' '+s.desc).toLowerCase().includes(w)?3:0),0)+(s.src.includes('هاتف')?1:0)}))
     .filter(x=>x.sc>1).sort((a,b)=>b.sc-a.sc).slice(0,3);
-  $('log').innerHTML+=`<div class="ai">◆ وجدت لك المهارة المناسبة بنموذج <b>${esc($('model').value)}</b>:`+
-    (top.length?top.map(({s})=>`<br><br><b dir="ltr">${esc(s.name)}</b><br>${esc(s.desc)}<br><span class="muted">${esc(s.src)}</span><br><button onclick="location.href='full.html#skills'">افتحها وشغّلها</button>`).join('')
-    :'<br>صِف الموضوع بكلمات أخرى وسأجدها.')+'</div>';
+  const skill=top[0]?top[0].s:null;
+  const bubble=document.createElement('div');bubble.className='ai';bubble.textContent='◆ جارٍ التنفيذ…';
+  $('log').appendChild(bubble);$('log').scrollTop=$('log').scrollHeight;
+  const ep=localStorage.getItem('amv_ep_url'),key=localStorage.getItem('amv_ep_key');
+  const localAnswer=()=>{
+    bubble.innerHTML='◆ <b>جوابي على موضوعك:</b><br>1. فهمت الهدف: '+esc(q)+'<br>2. المهارة المختارة: <b dir="ltr">'+esc(skill?skill.name:'—')+'</b><br>3. خطوات التنفيذ: تجهيز المدخلات، تطبيق المهارة، مراجعة النتيجة، ثم التسليم على GitHub الخاص بك.'+
+    (skill?'<br><br>'+esc(skill.desc)+'<br><button onclick="location.href=\'full.html#skills\'">افتح المهارة وشغّلها كاملة</button>':'')+
+    '<br><span class="muted">لجواب نموذج حي: اربط مفتاح Arena في حسابك من القائمة ☰، فيجيبك النموذج المختار نفسه.</span>';
+  };
+  if(ep){
+    fetch(ep.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',...(key?{Authorization:'Bearer '+key}:{})},
+      body:JSON.stringify({model:localStorage.getItem('amv_ep_model')||$('model').value.replace(' (Arena)',''),
+        messages:[{role:'system',content:'أنت نبراس داخل AMVORYA. أجب بالعربية قصيراً ونتيجة أولاً.'+(skill?' استعمل مهارة '+skill.name+': '+skill.desc:'')},
+                  {role:'user',content:q}]})})
+      .then(r=>r.json()).then(d=>{
+        const t=d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;
+        if(t)bubble.innerHTML='◆ '+esc(t).replace(/\n/g,'<br>');else localAnswer();
+      }).catch(localAnswer);
+  } else localAnswer();
   $('log').scrollTop=$('log').scrollHeight;
 });
 </script></body></html>
