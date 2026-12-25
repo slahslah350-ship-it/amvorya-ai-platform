@@ -162,3 +162,30 @@ function renderAccount(){
 }
 renderAccount();
 })();
+// AMVORYA chat: write your topic in conversation, the agent finds the skill and your GitHub context.
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderChat(){
+  const el=$('amvChatOut'); if(!el) return;
+  el.innerHTML=`<div id="amvChatLog" aria-live="polite"><p class="muted">◆ أنا نبراس داخل AMVORYA. اكتب موضوعك كما تتكلم، وأنا أجد لك المهارة والوكيل ومستودع GitHub المناسب — بلا بحث منك.</p></div>
+   <form id="amvChatForm" class="ask" style="margin:10px 0 0"><input id="amvChatIn" placeholder="مثال: أريد تطبيق متجر واتساب وأرفعه على GitHub" autocomplete="off"><button type="submit">أرسل</button></form>`;
+  $('amvChatForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const q=$('amvChatIn').value.trim(); if(!q)return;
+    const log=$('amvChatLog');
+    log.innerHTML+=`<p><b>أنت:</b> ${esc(q)}</p>`;
+    $('amvChatIn').value='';
+    const cat=(window.AMVORYA_CATALOG||{}).skills||[];
+    const words=q.toLowerCase().split(/\s+/).filter(w=>w.length>2);
+    const top=cat.map(s=>({s,sc:words.reduce((a,w)=>a+((s.name+' '+s.desc).toLowerCase().includes(w)?3:0),0)+(s.src.includes('هاتف')?1:0)}))
+      .filter(x=>x.sc>1).sort((a,b)=>b.sc-a.sc).slice(0,3);
+    const gh=localStorage.getItem('amv_gh_user')||'';
+    let ghLine=gh?`حساب GitHub المرتبط عندك: github.com/${esc(gh)} — أجهّز لك أمر الرفع بعد بناء النتيجة.`:'اربط GitHub الخاص بك في قسم «حسابك أنت» لأجهّز الرفع إلى مستودعك.';
+    log.innerHTML+=`<p><b>◆ نبراس:</b> وجدت لك ${top.length} مهارة جاهزة لموضوعك. ${ghLine}</p>`+
+      top.map(({s})=>`<article class="card skill"><h3 dir="ltr">${esc(s.name)}</h3><p>${esc(s.desc)}</p><button data-run="${esc(s.name)}">▶ شغّلها على موضوعي</button> <button data-read="${esc(s.name)}">نصها</button></article>`).join('');
+    log.scrollTop=log.scrollHeight;
+  });
+}
+renderChat();
+})();
