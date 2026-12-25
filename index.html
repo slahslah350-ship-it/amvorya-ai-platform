@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#f6f0e6;height:100dvh;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #333}
-header b{font-size:18px}select{flex:1;padding:9px;border-radius:10px;background:#222;color:#f6f0e6;border:1px solid #444;min-width:0}
+header b{font-size:16px;white-space:nowrap}select{flex:1;padding:9px;border-radius:10px;background:#222;color:#f6f0e6;border:1px solid #444;min-width:0}
 button{background:#2a2a2a;color:#f6f0e6;border:1px solid #444;border-radius:50%;width:42px;height:42px;font-size:18px;flex:none}
 #log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .me{align-self:flex-start;background:#c75109;color:#fff;padding:12px 16px;border-radius:20px;max-width:88%}
@@ -12,8 +12,8 @@ button{background:#2a2a2a;color:#f6f0e6;border:1px solid #444;border-radius:50%;
 .ai button{width:auto;height:auto;border-radius:12px;padding:9px 14px;font-size:14px;background:#c75109;border:0;color:#fff;margin-top:8px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 10px}
 .chips button{width:auto;height:auto;border-radius:999px;padding:9px 14px;font-size:14px}
-#drawer{position:fixed;inset:0 auto 0 0;width:250px;background:#1a1a1a;padding:18px;z-index:9;transform:translateX(105%);transition:.25s}
-#drawer.open{transform:none}#drawer a{display:block;color:#f6f0e6;text-decoration:none;padding:13px 4px;font-size:17px;border-bottom:1px solid #2c2c2c}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:250px;background:#1a1a1a;padding:18px;z-index:9;transform:translateX(-105%);transition:.25s;visibility:hidden}
+#drawer.open{transform:none;visibility:visible}#drawer a{display:block;color:#f6f0e6;text-decoration:none;padding:13px 4px;font-size:17px;border-bottom:1px solid #2c2c2c}
 form{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid #333;background:#161616}
 #q{flex:1;padding:14px;border-radius:999px;border:1px solid #444;background:#222;color:#f6f0e6;font-size:16px;min-width:0}
 #send{background:#c75109;border:0;color:#fff}
@@ -32,6 +32,7 @@ form{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px so
 <a href="full.html#dashboard">📊 لوحة القيادة</a>
 <a href="full.html">🌐 كل شيء في AMVORYA</a>
 </nav>
+<div id="modelChips" style="display:flex;gap:8px;overflow:auto;padding:10px 14px"></div>
 <div id="log"><div class="ai">◆ أنا نبراس داخل AMVORYA.<br>اكتب ما تريد فقط، وأنا أجد المهارة والوكيل المناسبين.<br><span class="muted">412 مهارة · 80 نموذجاً · 10 وكلاء</span></div></div>
 <div class="chips">
 <button data-q="أريد نشر مشروعي على GitHub">نشر على GitHub</button>
@@ -56,6 +57,9 @@ form{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px so
 const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const C=window.AMVORYA_CATALOG||{skills:[],models:[]};
 $('model').innerHTML=C.models.map(m=>`<option>${esc(m.name)}</option>`).join('');
+const TOP=['Muse Ember 1.1','claude-opus-5-6 (Arena)','claude-sonnet-5-6 (Arena)','gpt-6.3-astra (Arena)','arena-auto (Arena)','Kimi K3','DeepSeek V4.1 Flash (مجاني)'];
+$('modelChips').innerHTML=TOP.filter(n=>C.models.some(m=>m.name===n)).map(n=>`<button type="button" data-model="${esc(n)}" style="width:auto;height:auto;border-radius:999px;padding:9px 14px;font-size:14px;white-space:nowrap">${esc(n.replace(' (Arena)',''))}</button>`).join('');
+document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>{$('model').value=b.dataset.model;b.style.background='#c75109';b.style.color='#fff'});
 $('burger').onclick=()=>$('drawer').classList.toggle('open');
 $('dots').onclick=()=>alert('النموذج من الأعلى · حسابك وGitHub من القائمة ☰');
 $('plus').onclick=()=>$('plusMenu').hidden=!$('plusMenu').hidden;
