@@ -36,6 +36,7 @@ form{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px so
 <div id="log"><div class="ai">◆ أنا نبراس داخل AMVORYA.<br>اكتب ما تريد فقط، وأنا أجد المهارة والوكيل المناسبين.<br><span class="muted">412 مهارة · 80 نموذجاً · 10 وكلاء</span></div></div>
 <div class="chips" id="brainChips">
 <button data-brain="comparisons">📊 المقارنات</button>
+<button data-brain="models">🤖 النماذج 80</button>
 <button data-brain="skills">🧩 المهارات</button>
 <button data-brain="paths">🛤️ المسارات</button>
 <button data-brain="future">🔮 اختراعات مستقبلية</button>
@@ -79,6 +80,7 @@ $('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechReco
 document.querySelectorAll('[data-brain]').forEach(b=>b.onclick=()=>{
   const kind=b.dataset.brain;let html='';
   if(kind==='comparisons')html='◆ <b>نتائج المقارنات والتحليلات:</b>'+(C.comparisons||[]).map(c=>'<br><br><b>'+esc(c.title_ar)+'</b><br>'+esc(c.verdict_ar)).join('');
+  if(kind==='models')html='◆ <b>'+C.models.length+' نموذجاً:</b>'+C.models.map(m=>'<br><b>'+esc(m.name)+'</b> — '+esc(m.access)+' · '+esc(m.status)).join('');
   if(kind==='skills')html='◆ <b>'+C.skills.length+' مهارة مثبتة:</b><br>'+C.skills.slice(0,12).map(s=>'<span dir="ltr">'+esc(s.name)+'</span>').join(' · ')+'<br><button onclick="location.href=\'full.html#skills\'">كل المهارات والتشغيل</button>';
   if(kind==='paths')html='◆ <b>المسارات:</b><br>المسار الواحد: GitHub + Muse + OpenCode + ChatGPT معاً، الوكيل يبحث ويختار المهارة.<br>مسار الدخل: واتساب 20 مجاناً ثم 25 دج/طلب.<br>مسار NEDORA: أطفال أولاً، أصالة، لا تكرار.<br>مسار السرب: مليون وكيل بالتناوب، 10 آلاف كل دورة.';
   if(kind==='future')html='◆ <b>اختراعاتنا المستقبلية:</b><br>وكيل يجد المهارة دون بحث المستخدم، حساب GitHub لكل مستخدم لوحده، معركة عربية عمياء بين النماذج، سرب مليون وكيل بالتناوب الحتمي، وذاكرة محلية تحفظ كل شيء دون خادم.';
