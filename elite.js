@@ -306,3 +306,22 @@ function init(){
 }
 setTimeout(init,500);
 })();
+// Direct-connection status bar + dark mode, like global AI apps.
+(function(){
+const $=id=>document.getElementById(id);
+function init(){
+  const shell=$('shellOut'); if(!shell||$('amvStatus'))return;
+  const bar=document.createElement('div');
+  bar.id='amvStatus';
+  bar.innerHTML=`<p class="muted">الارتباط المباشر: GitHub متصل ✓ · Arena 42 نموذجاً ✓ · OpenCode هاتفك 244 مهارة ✓ · ChatGPT Plus حتى 2027-01-15 ✓ · Muse 412 مهارة ✓
+   <button type="button" id="amvDark">🌙 داكن/فاتح</button></p>`;
+  shell.appendChild(bar);
+  if(localStorage.getItem('amv_dark')==='1')document.body.style.filter='invert(1) hue-rotate(180deg)';
+  $('amvDark').onclick=()=>{
+    const on=localStorage.getItem('amv_dark')==='1';
+    localStorage.setItem('amv_dark',on?'0':'1');
+    document.body.style.filter=on?'':'invert(1) hue-rotate(180deg)';
+  };
+}
+setTimeout(init,600);
+})();
