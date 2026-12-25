@@ -91,3 +91,43 @@ function renderStudio(){
 }
 renderStudio();
 })();
+// AMVORYA 3.3: no-search finder — describe the need, elite agents bring the skills directly.
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const INTENTS=[
+ {k:['فيديو','يوتيوب','مونتاج','ريل','أطفال','حلقة'],cat:'فيديو ويوتيوب',agent:'صانع الفيديو وNEDORA'},
+ {k:['بيع','متجر','واتساب','عميل','تسويق','إعلان','طلبات'],cat:'تسويق ومبيعات',agent:'المسوّق والبائع'},
+ {k:['كود','برمجة','تطبيق','أندرويد','موقع','خطأ','بناء'],cat:'برمجة وهندسة',agent:'المبرمج'},
+ {k:['تصميم','شعار','واجهة','صورة','ألوان'],cat:'تصميم',agent:'المصمم العربي'},
+ {k:['مال','ربح','سعر','هامش','مرتجعات','حساب'],cat:'أعمال ومال',agent:'محلل المال وCOD'},
+ {k:['صوت','تعليق','ترجمة','نطق'],cat:'صوت ولغة',agent:'الصوت واللغة'},
+ {k:['كتابة','محتوى','مقال','نص','قصة'],cat:'محتوى وكتابة',agent:'الباحث المدقق'},
+ {k:['وكيل','أتمتة','فريق','مهمة','تنظيم'],cat:'وكلاء وأتمتة',agent:'نبراس — قائد Hermes'}];
+function find(q){
+  const cat=(window.AMVORYA_CATALOG||{}).skills||[];
+  const intent=INTENTS.find(i=>i.k.some(k=>q.includes(k)));
+  const words=q.toLowerCase().split(/\s+/).filter(w=>w.length>2);
+  const scored=cat.map(s=>{
+    let sc=0; const hay=(s.name+' '+s.desc).toLowerCase();
+    words.forEach(w=>{if(hay.includes(w))sc+=3});
+    if(intent&&s.cat===intent.cat)sc+=2;
+    if(s.src.includes('هاتف'))sc+=1;
+    return {s,sc};
+  }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,6);
+  return {intent,scored};
+}
+function renderFinder(){
+  const el=$('finderOut'); if(!el) return;
+  el.innerHTML=`<form id="finderForm" class="ask" style="margin:0"><input id="finderIn" placeholder="اكتب حاجتك فقط… مثال: أريد بيع منتج عبر واتساب" autocomplete="off"><button type="submit">الوكلاء يجدون لي</button></form><div id="finderRes" class="grid" style="margin-top:12px" aria-live="polite"></div>`;
+  $('finderForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const q=$('finderIn').value.trim(); if(!q)return;
+    const {intent,scored}=find(q);
+    $('finderRes').innerHTML=(intent?`<p class="muted">◆ ${esc(intent.agent)} تولّى طلبك وجلب:</p>`:'<p class="muted">◆ نبراس جلب أقرب المهارات:</p>')+
+      (scored.length?scored.map(({s})=>`<article class="card skill"><h3 dir="ltr">${esc(s.name)}</h3><p>${esc(s.desc)}</p><p class="muted">${esc(s.cat)} · ${esc(s.src)}</p><button data-run="${esc(s.name)}">▶ شغّل</button> <button data-read="${esc(s.name)}">نصها</button></article>`).join('')
+      :'<p class="muted">لا مطابقة — صِف الحاجة بكلمات أخرى.</p>');
+  });
+}
+renderFinder();
+})();
